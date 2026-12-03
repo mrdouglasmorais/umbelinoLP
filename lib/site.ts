@@ -24,31 +24,31 @@ export const places = [
   {
     index: "01",
     name: "Itapema",
-    text: "Onde a procura por alto padrão ganhou endereço.",
+    text: "O endereço do alto padrão na região.",
     image: "/media/shore.jpg",
   },
   {
     index: "02",
     name: "Meia Praia",
-    text: "A faixa de areia que organiza a cidade — e a nossa base.",
+    text: "A praia onde fica o escritório.",
     image: "/media/promenade.jpg",
   },
   {
     index: "03",
     name: "Porto Belo",
-    text: "Baía calma, marina e um jeito de ficar.",
+    text: "Baía, marina e um ritmo mais calmo.",
     image: "/media/yachts.jpg",
   },
   {
     index: "04",
     name: "Bombinhas",
-    text: "Natureza preservada e um interesse cada vez mais qualificado.",
+    text: "Natureza preservada e procura qualificada.",
     image: "/media/cove.jpg",
   },
   {
     index: "05",
     name: "Balneário Camboriú",
-    text: "A escala que puxa o olhar, e o mercado, da região.",
+    text: "A escala que puxa o mercado da região.",
     image: "/media/curve.jpg",
   },
 ] as const;
@@ -86,8 +86,16 @@ export function scrollToChapter(progress: number, behavior: ScrollBehavior = "sm
 export const defaultWhatsappMessage =
   "Oi, vi a oportunidade San Diego Itapema na Umbelino Imóveis e quero saber mais.";
 
-export function campaignWhatsappMessage(name: string, format: string) {
-  return `${name} | ${format}`.toLocaleUpperCase("pt-BR");
+export const pageOrigin = "https://umbelino-lp.vercel.app";
+
+export function campaignPageUrl(name: string) {
+  const slug = name.trim().toLocaleLowerCase("pt-BR").replace(/\s+/g, "-");
+  return `${pageOrigin}/#${slug}`;
+}
+
+export function campaignWhatsappMessage(name: string, format: string, url: string) {
+  const info = `${name} | ${format}`.toLocaleUpperCase("pt-BR");
+  return `${info}\n${url}`;
 }
 
 export function titleCase(value: string) {

@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode, type Ref } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Magnetic } from "@/components/Magnetic";
 import { trackCampaignView, trackHandoff } from "@/lib/meta";
-import { campaignWhatsappMessage, site, whatsappHref, type Campaign } from "@/lib/site";
+import { campaignPageUrl, campaignWhatsappMessage, site, whatsappHref, type Campaign } from "@/lib/site";
 
 const SECONDS = 5;
 const RING = 2 * Math.PI * 58;
 
 export function CampaignRedirect({ campaign }: { campaign: Campaign }) {
-  const message = campaignWhatsappMessage(campaign.nameLabel, campaign.formatLabel);
+  const pageUrl = campaignPageUrl(campaign.name);
+  const message = campaignWhatsappMessage(campaign.nameLabel, campaign.formatLabel, pageUrl);
   const href = whatsappHref(message);
   const [left, setLeft] = useState(SECONDS);
   const [sent, setSent] = useState(false);
@@ -108,6 +110,7 @@ export function CampaignRedirect({ campaign }: { campaign: Campaign }) {
           {campaign.nameLabel}
           <span className="mt-1 block text-[0.72em]">| {campaign.formatLabel}</span>
         </h1>
+        <p className="mx-auto mt-3 max-w-md break-all text-xs leading-relaxed text-sand/55">{pageUrl}</p>
         <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-sand/70">
           {cancelled ? "Redirecionamento cancelado. A visita já foi registrada." : "O WhatsApp abre com esta mensagem."}
         </p>
@@ -119,7 +122,7 @@ export function CampaignRedirect({ campaign }: { campaign: Campaign }) {
         </ul>
 
         <div className="mt-1 flex flex-wrap items-center justify-center">
-          <Magnetic href={href} wiggle onClick={openNow}>
+          <Magnetic href={href} wiggle hold onClick={openNow}>
             Abrir WhatsApp
           </Magnetic>
           {cancelled ? null : (
@@ -159,83 +162,6 @@ function Step({
       </span>
       <span className="font-semibold">{label}</span>
     </li>
-  );
-}
-
-function Magnetic({
-  children,
-  href,
-  onClick,
-  wiggle = false,
-  tone = "solid",
-}: {
-  children: ReactNode;
-  href?: string;
-  onClick?: () => void;
-  wiggle?: boolean;
-  tone?: "solid" | "ghost";
-}) {
-  const zoneRef = useRef<HTMLDivElement>(null);
-  const pull = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
-  const targetRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let frame = 0;
-    const loop = () => {
-      const point = pull.current;
-      point.x += (point.tx - point.x) * 0.18;
-      point.y += (point.ty - point.y) * 0.18;
-      const node = targetRef.current;
-      if (node) node.style.transform = `translate3d(${point.x.toFixed(2)}px, ${point.y.toFixed(2)}px, 0)`;
-      frame = requestAnimationFrame(loop);
-    };
-    frame = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(frame);
-  }, []);
-
-  function follow(event: PointerEvent<HTMLDivElement>) {
-    const zone = zoneRef.current;
-    if (!zone) return;
-    const rect = zone.getBoundingClientRect();
-    pull.current.tx = (event.clientX - (rect.left + rect.width / 2)) * 0.35;
-    pull.current.ty = (event.clientY - (rect.top + rect.height / 2)) * 0.35;
-  }
-
-  function release() {
-    pull.current.tx = 0;
-    pull.current.ty = 0;
-  }
-
-  const className = `mag-btn ${tone === "ghost" ? "mag-ghost" : ""} ${wiggle ? "mag-wiggle" : ""}`;
-  const inner = (
-    <>
-      <span className="mag-bg" />
-      <span className="mag-label">{children}</span>
-    </>
-  );
-
-  return (
-    <div className="mag-zone" ref={zoneRef} onPointerMove={follow} onPointerLeave={release}>
-      {href ? (
-        <a
-          ref={targetRef as Ref<HTMLAnchorElement>}
-          href={href}
-          className={className}
-          onClick={(event) => {
-            event.preventDefault();
-            event.currentTarget.dataset.tracked = "1";
-            onClick?.();
-          }}
-        >
-          {inner}
-        </a>
-      ) : (
-        <button ref={targetRef as Ref<HTMLButtonElement>} type="button" className={className} onClick={onClick}>
-          {inner}
-        </button>
-      )}
-    </div>
   );
 }
 

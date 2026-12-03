@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Magnetic } from "@/components/Magnetic";
 import { trackCampaignView } from "@/lib/meta";
 import {
   campaignWhatsappMessage,
@@ -10,6 +11,7 @@ import {
   site,
   whatsappHref,
   type Campaign,
+  campaignPageUrl,
 } from "@/lib/site";
 
 function clamp(value: number, min = 0, max = 1) {
@@ -56,7 +58,8 @@ export function ScrollStory({ campaign }: { campaign?: Campaign }) {
     const onSound = () => {
       if (!video || !sound) return;
       video.muted = !video.muted;
-      sound.textContent = video.muted ? "Ativar som" : "Silenciar";
+      const label = sound.querySelector(".mag-label");
+      if (label) label.textContent = video.muted ? "Ativar som" : "Silenciar";
       if (!video.muted) void video.play().catch(() => undefined);
     };
     sound?.addEventListener("click", onSound);
@@ -172,7 +175,7 @@ export function ScrollStory({ campaign }: { campaign?: Campaign }) {
   }, []);
 
   const message = campaign
-    ? campaignWhatsappMessage(campaign.nameLabel, campaign.formatLabel)
+    ? campaignWhatsappMessage(campaign.nameLabel, campaign.formatLabel, campaignPageUrl(campaign.name))
     : defaultWhatsappMessage;
 
   return (
@@ -201,7 +204,7 @@ export function ScrollStory({ campaign }: { campaign?: Campaign }) {
           <img className="still" src="/media/cove.jpg" alt="" draggable={false} />
           <div>
             <p className="kicker">
-              {campaign ? `${campaign.formatLabel} · ${campaign.nameLabel}` : "Litoral norte de Santa Catarina"}
+              {campaign ? `${campaign.formatLabel} · ${campaign.nameLabel}` : "Itapema e o litoral norte"}
             </p>
             <h1>
               <span className="line line-small">Imóveis de</span>
@@ -222,7 +225,7 @@ export function ScrollStory({ campaign }: { campaign?: Campaign }) {
               endereço.
             </h2>
             <p className="lede">
-              Frente mar, quadra mar e lançamentos para morar ou investir. A Umbelino lê o produto de perto, no escritório de Meia Praia.
+              Frente mar, quadra mar e lançamentos, para morar ou investir. O escritório fica na Meia Praia.
             </p>
           </div>
         </div>
@@ -235,9 +238,7 @@ export function ScrollStory({ campaign }: { campaign?: Campaign }) {
               <br />
               Itapema
             </h2>
-            <p className="lede">
-              Alto padrão na orla de Itapema. Assista e fale com a Umbelino para conhecer esta oportunidade.
-            </p>
+            <p className="lede">Alto padrão na orla. Assista e fale com a Umbelino para conhecer.</p>
           </div>
           <div data-portal className="portal">
             <video
@@ -251,9 +252,9 @@ export function ScrollStory({ campaign }: { campaign?: Campaign }) {
             >
               <source src="/media/reel.mp4" type="video/mp4" />
             </video>
-            <button data-sound className="sound" type="button">
+            <Magnetic sound tone="ghost" zoneClassName="sound-zone">
               Ativar som
-            </button>
+            </Magnetic>
           </div>
         </div>
 
@@ -264,7 +265,7 @@ export function ScrollStory({ campaign }: { campaign?: Campaign }) {
             </p>
             <h2>Há 13 anos do lado de quem decide.</h2>
             <p className="lede">
-              Compra, venda, locação e assessoria. A conversa é direta: o que o imóvel entrega, para quem ele serve e se vale como moradia ou como patrimônio.
+              Compra, venda, locação e assessoria. A conversa é direta: o que o imóvel entrega e para quem ele serve.
             </p>
           </div>
         </div>
@@ -272,7 +273,11 @@ export function ScrollStory({ campaign }: { campaign?: Campaign }) {
         <div data-scene="rail" className="scene scene-rail">
           <div className="rail-head">
             <p className="kicker">A região</p>
-            <h2>Cinco nomes. Um litoral.</h2>
+            <h2>
+              Cinco destinos.
+              <br />
+              O melhor metro quadrado do Brasil.
+            </h2>
           </div>
           <div data-rail-window className="rail-window">
             <div data-rail className="rail">
@@ -293,28 +298,23 @@ export function ScrollStory({ campaign }: { campaign?: Campaign }) {
         <div data-scene="finale" className="scene scene-finale">
           <div className="finale-copy">
             <p className="kicker">{campaign ? `Campanha ${campaign.nameLabel}` : "Próximo passo"}</p>
-            <h2>Conte o que você procura.</h2>
+            <h2>Diga o que você procura.</h2>
             <p className="lede">
-              Uma conversa direta, no WhatsApp, com quem está em Itapema. {site.addressLines[0]}, {site.addressLines[1]}.
+              Atendimento direto no WhatsApp, a partir da Meia Praia. {site.addressLines[0]}.
             </p>
             <div className="actions">
-              <a
-                className="btn btn-primary"
-                href={whatsappHref(message)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <Magnetic href={whatsappHref(message)} target="_blank" rel="noopener noreferrer" wiggle>
                 Falar no WhatsApp
-              </a>
-              <a className="btn btn-ghost" href={site.listings} target="_blank" rel="noopener noreferrer">
+              </Magnetic>
+              <Magnetic href={site.listings} target="_blank" rel="noopener noreferrer" tone="ghost">
                 Ver imóveis no site
-              </a>
+              </Magnetic>
             </div>
             <div className="portfolio">
               {portfolio.map((item) => (
-                <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer">
+                <Magnetic key={item.label} href={item.href} target="_blank" rel="noopener noreferrer" tone="ghost" className="mag-fit" zoneClassName="mag-zone-tight">
                   {item.label}
-                </a>
+                </Magnetic>
               ))}
             </div>
           </div>

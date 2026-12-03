@@ -22,7 +22,7 @@ O `start` escuta em `0.0.0.0` e usa a variável `PORT`. Sem ela, a porta é 3000
 
 - `/` — página principal, com a história em scroll.
 - `/politicas` — política de privacidade.
-- `/callback-campaingn/san-diego/estatico` — registra a visita e abre o WhatsApp com a mensagem `SAN DIEGO | ESTÁTICO`. O nome e o formato da URL entram nessa frase, separados por `|`.
+- `/callback-campaingn/san-diego/estatico` — registra a visita e abre o WhatsApp com `SAN DIEGO | ESTÁTICO` e, na linha seguinte, `https://umbelino-lp.vercel.app/#san-diego`.
 - `/callback-campaingn?name=nome-da-campanha&format=video` — o mesmo fluxo, com os parâmetros na query.
 
 A grafia `callback-campaingn` fica assim de propósito, para coincidir com a URL do anúncio.
