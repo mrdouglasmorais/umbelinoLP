@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { trackCampaignView, trackContact } from "@/lib/meta";
+import { trackCampaignView } from "@/lib/meta";
 import {
   campaignWhatsappMessage,
   defaultWhatsappMessage,
@@ -303,7 +303,6 @@ export function ScrollStory({ campaign }: { campaign?: Campaign }) {
                 href={whatsappHref(message)}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => trackContact(campaign?.name, campaign?.format)}
               >
                 Falar no WhatsApp
               </a>

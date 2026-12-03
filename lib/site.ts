@@ -1,6 +1,6 @@
 export const site = {
   name: "Umbelino Imóveis",
-  pixelId: "1874625263717607",
+  pixelId: "1696510695346043",
   phoneDisplay: "(47) 9651-9979",
   phoneE164: "554796519979",
   email: "umbelino@icloud.com",
@@ -62,7 +62,7 @@ export const portfolio = [
 ] as const;
 
 export function whatsappHref(message: string) {
-  return `https://api.whatsapp.com/send?phone=${site.phoneE164}&text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${site.phoneE164}?text=${encodeURIComponent(message)}`;
 }
 
 export const chapters = [
@@ -87,7 +87,7 @@ export const defaultWhatsappMessage =
   "Oi, vi a oportunidade San Diego Itapema na Umbelino Imóveis e quero saber mais.";
 
 export function campaignWhatsappMessage(name: string, format: string) {
-  return `${name} e ${format}`;
+  return `${name} | ${format}`.toLocaleUpperCase("pt-BR");
 }
 
 export function titleCase(value: string) {

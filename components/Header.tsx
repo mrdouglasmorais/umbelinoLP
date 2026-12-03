@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { trackContact } from "@/lib/meta";
 import { chapters, defaultWhatsappMessage, scrollToChapter, site, whatsappHref } from "@/lib/site";
 
 export function Header() {
@@ -117,7 +116,6 @@ export function Header() {
               href={whatsappHref(defaultWhatsappMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackContact()}
             >
               <span className="sider-wa-mark" aria-hidden="true">
                 W

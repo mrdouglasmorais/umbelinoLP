@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode, type Ref } from "react";
-import { trackCampaignView, trackContact } from "@/lib/meta";
+import { trackCampaignView, trackHandoff } from "@/lib/meta";
 import { campaignWhatsappMessage, site, whatsappHref, type Campaign } from "@/lib/site";
 
 const SECONDS = 5;
@@ -51,7 +51,7 @@ export function CampaignRedirect({ campaign }: { campaign: Campaign }) {
       gone.current = true;
       await Promise.race([collected.current, wait(1500)]);
       if (!active || cancelledRef.current) return;
-      await trackContact(campaign.name, campaign.format);
+      await trackHandoff(campaign.name, campaign.format);
       if (!active || cancelledRef.current) return;
       window.location.assign(href);
     }
@@ -67,7 +67,7 @@ export function CampaignRedirect({ campaign }: { campaign: Campaign }) {
     gone.current = true;
     cancelledRef.current = true;
     setCancelled(true);
-    void collected.current.then(() => trackContact(campaign.name, campaign.format)).finally(() => {
+    void trackHandoff(campaign.name, campaign.format).finally(() => {
       window.location.assign(href);
     });
   }
@@ -106,7 +106,7 @@ export function CampaignRedirect({ campaign }: { campaign: Campaign }) {
         <p className="mt-4 text-xs font-bold uppercase tracking-[0.22em] text-teal">Mensagem</p>
         <h1 className="display mt-2 text-[clamp(1.8rem,5vw,3.25rem)] uppercase leading-[0.9] tracking-[-0.04em]">
           {campaign.nameLabel}
-          <span className="mt-1 block text-[0.72em] normal-case text-sand/80">e {campaign.formatLabel}</span>
+          <span className="mt-1 block text-[0.72em]">| {campaign.formatLabel}</span>
         </h1>
         <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-sand/70">
           {cancelled ? "Redirecionamento cancelado. A visita já foi registrada." : "O WhatsApp abre com esta mensagem."}
@@ -224,6 +224,7 @@ function Magnetic({
           className={className}
           onClick={(event) => {
             event.preventDefault();
+            event.currentTarget.dataset.tracked = "1";
             onClick?.();
           }}
         >

@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { whenFbq } from "@/lib/meta";
 
 export function MetaPageViews() {
   const pathname = usePathname();
@@ -12,7 +13,7 @@ export function MetaPageViews() {
       first.current = false;
       return;
     }
-    window.fbq?.("track", "PageView");
+    void whenFbq(() => window.fbq?.("track", "PageView"));
   }, [pathname]);
 
   return null;
